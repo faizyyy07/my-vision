@@ -55,7 +55,7 @@ export default function Hero() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
             <p className="font-mono text-xs sm:text-sm tracking-widest text-[var(--accent)] font-semibold uppercase mb-3">
-              Hello, world. I&apos;m
+              Hey, I&apos;m
             </p>
           </motion.div>
 
