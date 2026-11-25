@@ -1,34 +1,34 @@
 "use client";
+
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Volume2, VolumeX, Compass } from "lucide-react";
-import { soundFX } from "@/lib/soundFX";
+import { Menu, X, Sun, Moon, Compass, ArrowUpRight } from "lucide-react";
 
 const links = [
-  { name: "ABOUT", id: "about" },
-  { name: "WORK", id: "work" },
-  { name: "SKILLS", id: "skills" },
-  { name: "CONTACT", id: "contact" },
+  { name: "About", id: "about" },
+  { name: "Projects", id: "work" },
+  { name: "Toolkit", id: "skills" },
+  { name: "Experience", id: "experience" },
+  { name: "Contact", id: "contact" },
 ];
 
 interface NavbarProps {
-  isMuted: boolean;
-  onToggleSound: () => void;
+  theme: "dark" | "light";
+  onToggleTheme: () => void;
   onOpenOffDuty: () => void;
 }
 
-export default function Navbar({ isMuted, onToggleSound, onOpenOffDuty }: NavbarProps) {
+export default function Navbar({ theme, onToggleTheme, onOpenOffDuty }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const handleNav = (id: string) => {
-    soundFX.playClick();
     setOpen(false);
     const el = document.getElementById(id);
     el?.scrollIntoView({ behavior: "smooth" });
@@ -36,199 +36,146 @@ export default function Navbar({ isMuted, onToggleSound, onOpenOffDuty }: Navbar
 
   const scrollToTop = (e: React.MouseEvent) => {
     e.preventDefault();
-    soundFX.playClick();
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <>
       <motion.nav
-        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-10 py-5 transition-all duration-300"
-        style={{
-          borderBottom: scrolled ? "1px solid rgba(33,28,30,0.15)" : "none",
-          backgroundColor: scrolled ? "rgba(234,227,217,0.95)" : "transparent",
-          backdropFilter: scrolled ? "blur(12px)" : "none",
-        }}
+        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 sm:px-8 md:px-12 py-4 transition-all duration-300 ${
+          scrolled
+            ? "border-b border-[var(--border)] bg-[var(--nav-bg)] backdrop-blur-md shadow-sm"
+            : "bg-transparent"
+        }`}
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.2, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       >
         {/* Brand Logo */}
         <a
           href="#"
           onClick={scrollToTop}
-          className="font-anton text-2xl md:text-3xl tracking-tight text-[#4A1025] hover:opacity-80 transition-opacity"
+          className="group flex items-center gap-2 font-anton text-2xl sm:text-3xl tracking-tight text-[var(--text)] transition-transform active:scale-95"
         >
-          FAIZ.
+          <span>FAIZ<span className="text-[var(--accent)]">.</span></span>
         </a>
 
-        {/* Desktop links + Toggles */}
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((link, idx) => (
-            <div key={link.id} className="flex items-center gap-8">
+        {/* Desktop Navigation Links & Controls */}
+        <div className="hidden md:flex items-center gap-7">
+          <div className="flex items-center gap-6">
+            {links.map((link) => (
               <button
+                key={link.id}
                 onClick={() => handleNav(link.id)}
-                className="font-mono text-xs tracking-[0.2em] underline-anim pb-0.5 text-[#211C1E] hover:text-[#4A1025] transition-colors font-semibold"
+                className="font-inter text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors underline-hover py-1"
               >
                 {link.name}
               </button>
-              {idx < links.length - 1 && (
-                <span className="text-[#211C1E]/30 font-mono text-xs select-none">/</span>
-              )}
-            </div>
-          ))}
+            ))}
+          </div>
 
-          {/* Divider */}
-          <div className="h-4 w-px bg-[#211C1E]/20" />
+          <div className="h-4 w-px bg-[var(--border)]" />
 
-          {/* Feature 5: Off-Duty Interests & Dossier Trigger */}
+          {/* Life Outside Terminal / Interests Modal Trigger */}
           <button
-            onClick={() => {
-              soundFX.playSnap();
-              onOpenOffDuty();
-            }}
-            className="flex items-center gap-1.5 px-3 py-1 font-mono text-[10px] tracking-wider uppercase border border-[#4A1025] bg-[#4A1025] text-[#EAE3D9] hover:bg-[#211C1E] hover:border-[#211C1E] transition-all font-bold shadow-sm"
-            title="Open Mohammed Faiz's Off-Duty Dossier & Interests"
+            onClick={onOpenOffDuty}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium border border-[var(--border)] bg-[var(--bg-card)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all shadow-sm"
+            title="Beyond the code: Sports, volunteering & life"
           >
-            <Compass size={12} />
-            <span>{"DOSSIER // OFF-DUTY"}</span>
+            <Compass size={13} className="text-[var(--accent)]" />
+            <span>Beyond Code</span>
           </button>
 
-          {/* Interactive Feature: Tactile Audio / Sound FX Toggle */}
+          {/* Dark / Light Mode Toggle */}
           <button
-            onClick={() => {
-              onToggleSound();
-              if (isMuted) {
-                setTimeout(() => soundFX.playClick(), 50);
-              }
-            }}
-            className={`flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase border transition-all ${
-              !isMuted
-                ? "border-[#4A1025] text-[#4A1025] bg-[#4A1025]/5 font-bold"
-                : "border-[#211C1E]/25 text-[#211C1E]/50 hover:border-[#211C1E]"
-            }`}
-            title={isMuted ? "Unmute Tactile Sound FX" : "Mute Sound FX"}
+            onClick={onToggleTheme}
+            className="p-2 rounded-full border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all"
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
-            {!isMuted ? <Volume2 size={12} className="text-[#4A1025]" /> : <VolumeX size={12} />}
-            <span>{isMuted ? "MUTED" : "AUDIO"}</span>
+            {theme === "dark" ? (
+              <Sun size={15} className="text-amber-400" />
+            ) : (
+              <Moon size={15} className="text-[var(--accent)]" />
+            )}
           </button>
         </div>
 
         {/* Mobile controls */}
         <div className="flex md:hidden items-center gap-2">
-          {/* Feature 5 on Mobile Header */}
+          {/* Mobile Theme Toggle */}
           <button
-            onClick={() => {
-              soundFX.playSnap();
-              onOpenOffDuty();
-            }}
-            className="flex items-center gap-1 px-2.5 py-1.5 border border-[#4A1025] bg-[#4A1025] text-[#EAE3D9] font-mono text-[10px] font-bold"
-            title="Open Off-Duty Dossier"
+            onClick={onToggleTheme}
+            className="p-2 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text)]"
+            aria-label="Toggle dark/light mode"
           >
-            <Compass size={13} />
-            <span>DOSSIER</span>
+            {theme === "dark" ? (
+              <Sun size={16} className="text-amber-400" />
+            ) : (
+              <Moon size={16} className="text-[var(--accent)]" />
+            )}
           </button>
 
-          {/* Sound Toggle on Mobile Header */}
+          {/* Mobile Hamburger Toggle */}
           <button
-            onClick={() => {
-              onToggleSound();
-              if (isMuted) {
-                setTimeout(() => soundFX.playClick(), 50);
-              }
-            }}
-            className="p-1.5 border border-[#211C1E]/20 text-[#211C1E]"
-            title="Toggle Sound"
-          >
-            {!isMuted ? <Volume2 size={16} className="text-[#4A1025]" /> : <VolumeX size={16} />}
-          </button>
-
-          {/* Hamburger Menu Toggle */}
-          <button
-            className="p-2 text-[#211C1E] hover:text-[#4A1025] transition-colors z-50 ml-1"
-            onClick={() => {
-              soundFX.playClick();
-              setOpen((o) => !o);
-            }}
+            className="p-2 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text)] active:scale-95 transition-transform"
+            onClick={() => setOpen((o) => !o)}
             aria-label="Toggle navigation menu"
           >
-            {open ? <X size={24} /> : <Menu size={24} />}
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </motion.nav>
 
-      {/* Mobile drawer */}
+      {/* Mobile Drawer Menu */}
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-40 flex flex-col justify-center items-center gap-6 bg-[#211C1E] px-6 select-none"
-            initial={{ opacity: 0, y: -20 }}
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-[var(--bg)] px-6 pt-24 pb-10 select-none md:hidden"
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
           >
-            <p className="font-mono text-xs tracking-[0.3em] uppercase text-[#EAE3D9]/40 mb-2">
-              NAVIGATION // SELECT SECTION
-            </p>
+            <div className="flex flex-col gap-5 mt-4">
+              <span className="font-mono text-xs tracking-widest uppercase text-[var(--text-muted)]">
+                Navigation
+              </span>
 
-            {links.map((link, i) => (
+              {links.map((link, i) => (
+                <motion.button
+                  key={link.id}
+                  onClick={() => handleNav(link.id)}
+                  className="text-left font-anton text-3xl sm:text-4xl text-[var(--text)] hover:text-[var(--accent)] transition-colors tracking-tight flex items-center justify-between"
+                  initial={{ x: -20, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: i * 0.05 }}
+                >
+                  <span>{link.name}</span>
+                  <ArrowUpRight size={18} className="text-[var(--text-muted)] opacity-60" />
+                </motion.button>
+              ))}
+
+              <div className="h-px w-full bg-[var(--border)] my-2" />
+
               <motion.button
-                key={link.id}
-                onClick={() => handleNav(link.id)}
-                className="font-anton text-5xl md:text-6xl text-[#EAE3D9] hover:text-[#4A1025] transition-colors tracking-wide"
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: i * 0.08 }}
-              >
-                {link.name}
-              </motion.button>
-            ))}
-
-            {/* Mobile drawer Off-Duty Dossier Button */}
-            <motion.button
-              onClick={() => {
-                soundFX.playSnap();
-                setOpen(false);
-                onOpenOffDuty();
-              }}
-              className="mt-4 flex items-center gap-2 px-5 py-3 border border-[#EAE3D9] text-[#EAE3D9] bg-transparent hover:bg-[#EAE3D9] hover:text-[#211C1E] font-mono text-xs font-bold tracking-widest uppercase transition-all"
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.4 }}
-            >
-              <Compass size={16} />
-              <span>EXPLORE OFF-DUTY DOSSIER [05]</span>
-            </motion.button>
-
-            {/* Mobile Sound Control Row */}
-            <motion.div
-              className="flex items-center gap-3 mt-2"
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.45 }}
-            >
-              <span className="font-mono text-xs text-[#EAE3D9]/60 uppercase">SOUND:</span>
-              <button
                 onClick={() => {
-                  onToggleSound();
-                  if (isMuted) {
-                    setTimeout(() => soundFX.playClick(), 50);
-                  }
+                  setOpen(false);
+                  onOpenOffDuty();
                 }}
-                className={`flex items-center gap-1.5 px-3 py-1 font-mono text-xs uppercase border ${
-                  !isMuted
-                    ? "border-[#EAE3D9] text-[#EAE3D9] bg-[#EAE3D9]/10 font-bold"
-                    : "border-[#EAE3D9]/30 text-[#EAE3D9]/40"
-                }`}
+                className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text)] font-inter text-sm font-semibold shadow-sm hover:border-[var(--accent)]"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.3 }}
               >
-                {!isMuted ? <Volume2 size={14} /> : <VolumeX size={14} />}
-                <span>{!isMuted ? "ON" : "MUTED"}</span>
-              </button>
-            </motion.div>
+                <Compass size={16} className="text-[var(--accent)]" />
+                <span>Explore Beyond Code (Sports &amp; Life)</span>
+              </motion.button>
+            </div>
 
-            <div className="mt-4 pt-6 border-t border-[#EAE3D9]/20 text-center font-mono text-xs text-[#EAE3D9]/50">
-              <p>MOHAMMED FAIZ &bull; PORTFOLIO 2026-2027</p>
-              <p className="text-[10px] text-[#EAE3D9]/30 mt-1">SWISS BRUTALIST ARCHITECTURE</p>
+            <div className="pt-6 border-t border-[var(--border)] text-center font-mono text-xs text-[var(--text-muted)]">
+              <p>MOHAMMED FAIZ &bull; PORTFOLIO</p>
+              <p className="text-[10px] opacity-70 mt-1">Computer Science &bull; Engineering Meets Design</p>
             </div>
           </motion.div>
         )}

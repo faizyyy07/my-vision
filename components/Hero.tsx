@@ -1,21 +1,19 @@
 "use client";
+
 import { useState, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, FileText } from "lucide-react";
+import { ArrowDown, FileText, Github, Linkedin, Mail, ExternalLink, Sparkles } from "lucide-react";
 import ResumeModal from "./ResumeModal";
 
 export default function Hero() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   const scrollToWork = () => {
     document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
-  };
-  const scrollToAbout = () => {
-    document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -23,194 +21,136 @@ export default function Hero() {
       <section
         id="hero"
         ref={ref}
-        className="relative min-h-screen flex flex-col justify-end pb-12 px-6 md:px-10 overflow-hidden grain pt-28"
-        style={{ backgroundColor: "#EAE3D9" }}
+        className="relative min-h-[92vh] flex flex-col justify-between pt-32 pb-12 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto w-full"
       >
-        {/* Registration Marks / Swiss Grid Accents */}
-        <div className="absolute top-20 left-6 text-[#211C1E]/30 font-mono text-xs select-none pointer-events-none hidden md:block">
-          + REG_MARK_01 [GRID_SYS: 12COL]
-        </div>
-        <div className="absolute top-20 right-6 text-[#211C1E]/30 font-mono text-xs select-none pointer-events-none hidden md:block">
-          REF: 4A1025-SWISS +
-        </div>
+        {/* Subtle background glow */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-[var(--accent)] opacity-[0.04] dark:opacity-[0.08] blur-[120px] rounded-full pointer-events-none" />
 
-        {/* Top-right meta label */}
-        <motion.div
-          className="absolute top-28 right-6 md:right-10 text-right z-10"
-          style={{ opacity }}
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1.0, duration: 0.8 }}
-        >
-          <div className="inline-block border border-[#4A1025] px-2 py-0.5 mb-1 bg-[#4A1025]/5">
-            <p className="font-mono text-[10px] tracking-[0.25em] uppercase font-bold text-[#4A1025]">
-              ISSUE 01 / 2026-2027
-            </p>
-          </div>
-          <p className="font-mono text-xs tracking-[0.2em] text-[#211C1E]/60 uppercase">
-            AMC ENGINEERING COLLEGE (VTU)
-          </p>
-        </motion.div>
-
-        {/* Top-left coordinate */}
-        <motion.div
-          className="absolute top-28 left-6 md:left-10 z-10"
-          style={{ opacity }}
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1.0, duration: 0.8 }}
-        >
-          <p className="font-mono text-xs tracking-[0.2em] text-[#211C1E]/60">
-            12.9716° N, 77.5946° E
-          </p>
-          <p className="font-mono text-[10px] tracking-[0.15em] text-[#4A1025] uppercase mt-0.5 font-bold">
-            LOC: BENGALURU, KARNATAKA, INDIA
-          </p>
-        </motion.div>
-
-        {/* Main editorial hero block */}
-        <motion.div style={{ y, opacity }}>
-          {/* PORTFOLIO — giant display text with editorial overlapping */}
-          <div className="relative select-none mb-3">
-            {/* Background ghost outline text */}
-            <span
-              className="hero-title absolute inset-0 select-none pointer-events-none"
-              style={{
-                color: "transparent",
-                WebkitTextStroke: "1.5px rgba(74,16,37,0.18)",
-                transform: "translateY(12px) translateX(8px)",
-              }}
-              aria-hidden
-            >
-              PORTFOLIO
+        {/* Top Meta Bar */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 z-10 w-full">
+          {/* Availability Badge */}
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-card)] shadow-sm">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-            <motion.h1
-              className="hero-title relative text-[#4A1025]"
-              initial={{ y: 70, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1], delay: 0.2 }}
-            >
-              PORTFOLIO
-            </motion.h1>
+            <span className="font-mono text-xs font-medium text-[var(--text-secondary)]">
+              Available for Software Engineering &amp; AI Roles
+            </span>
           </div>
 
-          {/* Name + roles */}
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mt-2 mb-8">
-            <div>
-              <motion.h2
-                className="hero-sub text-[#211C1E]"
-                initial={{ y: 30, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.7, delay: 0.45, ease: [0.76, 0, 0.24, 1] }}
-              >
-                MOHAMMED FAIZ
-              </motion.h2>
-              <motion.p
-                className="font-mono text-xs md:text-sm tracking-[0.2em] mt-2 uppercase text-[#4A1025] font-semibold"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.65 }}
-              >
-                Software Engineer &nbsp;|&nbsp; Full Stack Developer &nbsp;|&nbsp; AI Engineer
-              </motion.p>
+          {/* Location & Institution */}
+          <p className="font-mono text-xs text-[var(--text-muted)] flex items-center gap-1.5">
+            <span>Bengaluru, India</span>
+            <span>&bull;</span>
+            <span>AMC Engineering College (VTU)</span>
+          </p>
+        </div>
+
+        {/* Center Main Stage: MOHD FAIZ */}
+        <motion.div style={{ y, opacity }} className="my-auto py-8 sm:py-12 z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <p className="font-mono text-xs sm:text-sm tracking-widest text-[var(--accent)] font-semibold uppercase mb-3">
+              Hello, world. I&apos;m
+            </p>
+          </motion.div>
+
+          {/* FRONT PAGE: MOHD FAIZ */}
+          <motion.h1
+            className="hero-name text-[var(--text)] tracking-tight leading-none mb-4 select-none"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          >
+            MOHD FAIZ
+          </motion.h1>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col md:flex-row md:items-center justify-between gap-6 pt-2"
+          >
+            <div className="max-w-2xl">
+              <h2 className="hero-subtitle text-[var(--text-secondary)] font-normal mb-3">
+                Software Engineer &nbsp;&bull;&nbsp; Full Stack Developer &nbsp;&bull;&nbsp; AI Builder
+              </h2>
+              <p className="font-inter text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                Building scalable web architectures, resilient backend microservices, and applied AI applications.
+                Passionate about clean code, intuitive human interfaces, and computer vision systems.
+              </p>
             </div>
 
-            {/* Tagline + CTA */}
-            <motion.div
-              className="flex flex-col gap-4 md:items-end"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.6 }}
-            >
-              <p
-                className="font-inter text-sm md:text-base italic max-w-sm md:text-right text-[#211C1E]/75"
+            {/* Quick Action Buttons */}
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
+              <button
+                onClick={scrollToWork}
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[var(--text)] text-[var(--bg)] font-inter text-sm font-semibold hover:opacity-90 active:scale-95 transition-all shadow-md flex items-center justify-center gap-2"
               >
-                &ldquo;Curious mind. Builder by nature. Engineer in progress.&rdquo;
-              </p>
-              <div className="flex flex-wrap gap-3 md:justify-end">
-                <button
-                  onClick={scrollToWork}
-                  data-cursor
-                  className="border-2 border-[#4A1025] font-mono text-xs tracking-[0.15em] uppercase px-6 py-3 transition-all hover:bg-[#4A1025] hover:text-[#EAE3D9] font-bold"
-                  style={{ color: "#4A1025" }}
-                >
-                  EXPLORE MY WORK
-                </button>
-                <button
-                  onClick={() => setResumeOpen(true)}
-                  data-cursor
-                  className="font-mono text-xs tracking-[0.15em] uppercase px-6 py-3 transition-all hover:opacity-90 font-bold flex items-center gap-2 shadow-sm"
-                  style={{ backgroundColor: "#4A1025", color: "#EAE3D9" }}
-                >
-                  <FileText size={14} />
-                  <span>VIEW / DOWNLOAD RESUME</span>
-                </button>
-              </div>
-            </motion.div>
+                <span>View Projects</span>
+                <ArrowDown size={15} />
+              </button>
+
+              <button
+                onClick={() => setResumeOpen(true)}
+                className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text)] font-inter text-sm font-semibold hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 transition-all shadow-sm flex items-center justify-center gap-2"
+              >
+                <FileText size={15} />
+                <span>Resume</span>
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+
+        {/* Bottom Social Links & Scroll Indicator */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-[var(--border)] z-10 w-full">
+          {/* Social Links */}
+          <div className="flex items-center gap-5">
+            <a
+              href="https://github.com/faizyyy07"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors flex items-center gap-1.5 text-xs font-mono font-medium"
+            >
+              <Github size={15} />
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/mohammed-faiz-827033291"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors flex items-center gap-1.5 text-xs font-mono font-medium"
+            >
+              <Linkedin size={15} />
+              <span>LinkedIn</span>
+            </a>
+
+            <a
+              href="mailto:lotiyafaiz@gmail.com"
+              className="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors flex items-center gap-1.5 text-xs font-mono font-medium"
+            >
+              <Mail size={15} />
+              <span>Email</span>
+            </a>
           </div>
 
-          {/* Bottom divider row with metadata & scroll indicator */}
-          <div className="flex items-center justify-between pt-6 border-t border-[#211C1E]/15">
-            <p className="font-mono text-xs tracking-widest uppercase text-[#211C1E]/50">
-              FAIZLOTIYA.TECH
-            </p>
-            {/* Scroll indicator */}
-            <button
-              onClick={scrollToAbout}
-              className="flex flex-col items-center gap-1 group"
-              style={{ color: "#211C1E" }}
-            >
-              <span className="font-mono text-[10px] tracking-[0.2em] uppercase opacity-50 group-hover:opacity-100 transition-opacity">
-                SCROLL
-              </span>
-              <div
-                className="w-5 h-8 border flex justify-center pt-1.5"
-                style={{ borderColor: "rgba(33,28,30,0.35)", borderRadius: 20 }}
-              >
-                <span className="scroll-dot w-1.5 h-1.5 rounded-full" style={{ backgroundColor: "#4A1025" }} />
-              </div>
-            </button>
-            <p className="font-mono text-xs tracking-widest uppercase text-[#211C1E]/50">
-              GITHUB.COM/FAIZYYY07
-            </p>
-          </div>
-        </motion.div>
+          {/* Interactive Scroll Prompt */}
+          <button
+            onClick={scrollToWork}
+            className="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+          >
+            <span>Scroll to explore</span>
+            <ArrowDown size={13} className="animate-bounce" />
+          </button>
+        </div>
       </section>
 
-      {/* Brutalist Editorial Ticker Ribbon */}
-      <div className="overflow-hidden py-3 border-y border-[#211C1E]/20 bg-[#211C1E] text-[#EAE3D9] select-none">
-        <div className="flex whitespace-nowrap font-mono text-xs tracking-[0.25em] uppercase animate-[marquee_25s_linear_infinite]">
-          <span className="mx-4">MOHAMMED FAIZ</span>
-          <span className="text-[#4A1025] mx-4">✦</span>
-          <span className="mx-4">SOFTWARE ENGINEER</span>
-          <span className="text-[#4A1025] mx-4">✦</span>
-          <span className="mx-4">FULL STACK DEVELOPER</span>
-          <span className="text-[#4A1025] mx-4">✦</span>
-          <span className="mx-4">AI ENGINEER</span>
-          <span className="text-[#4A1025] mx-4">✦</span>
-          <span className="mx-4">AMC ENGINEERING COLLEGE (VTU)</span>
-          <span className="text-[#4A1025] mx-4">✦</span>
-          <span className="mx-4">AGENTIC AI &bull; RAG &bull; MCP</span>
-          <span className="text-[#4A1025] mx-4">✦</span>
-          <span className="mx-4">BENGALURU, KARNATAKA, INDIA</span>
-          <span className="text-[#4A1025] mx-4">✦</span>
-          <span className="mx-4">MOHAMMED FAIZ</span>
-          <span className="text-[#4A1025] mx-4">✦</span>
-          <span className="mx-4">SOFTWARE ENGINEER</span>
-          <span className="text-[#4A1025] mx-4">✦</span>
-          <span className="mx-4">FULL STACK DEVELOPER</span>
-          <span className="text-[#4A1025] mx-4">✦</span>
-          <span className="mx-4">AI ENGINEER</span>
-          <span className="text-[#4A1025] mx-4">✦</span>
-          <span className="mx-4">AMC ENGINEERING COLLEGE (VTU)</span>
-          <span className="text-[#4A1025] mx-4">✦</span>
-          <span className="mx-4">AGENTIC AI &bull; RAG &bull; MCP</span>
-          <span className="text-[#4A1025] mx-4">✦</span>
-          <span className="mx-4">BENGALURU, KARNATAKA, INDIA</span>
-        </div>
-      </div>
-
-      {/* Resume Modal */}
+      {/* Official Resume Modal */}
       <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
     </>
   );

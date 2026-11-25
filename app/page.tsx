@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import WhoAmI from "@/components/WhoAmI";
@@ -13,14 +12,39 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Loader from "@/components/Loader";
 import OffDutyDrawer from "@/components/OffDutyDrawer";
-import { soundFX } from "@/lib/soundFX";
 
 export default function Home() {
   const [loaded, setLoaded] = useState(false);
   const [isOffDutyOpen, setIsOffDutyOpen] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+
   const cursorRef = useRef<HTMLDivElement>(null);
   const followerRef = useRef<HTMLDivElement>(null);
+
+  // Theme setup: initialize from localStorage or system preference
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("faiz_theme") as "dark" | "light" | null;
+    const initialTheme = savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    setTheme(initialTheme);
+    if (initialTheme === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      localStorage.setItem("faiz_theme", next);
+      if (next === "dark") {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+      return next;
+    });
+  }, []);
 
   const handleLoaded = useCallback(() => {
     setLoaded(true);
@@ -34,144 +58,103 @@ export default function Home() {
     setIsOffDutyOpen(false);
   }, []);
 
-  const toggleSound = useCallback(() => {
-    setIsMuted((prev) => {
-      const next = !prev;
-      soundFX.setMuted(next);
-      return next;
-    });
-  }, []);
-
-  /* ── Custom Cursor, Global Scroll Audio & Interaction Hooks ── */
+  /* ── Desktop-only Smooth Magnetic Cursor Follower ── */
   useEffect(() => {
+    // Only run on devices with a mouse/fine pointer
+    if (typeof window === "undefined" || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      return;
+    }
+
     const cursor = cursorRef.current;
     const follower = followerRef.current;
+    if (!cursor || !follower) return;
 
     let fx = -100, fy = -100;
     let lx = -100, ly = -100;
+    let isVisible = false;
 
     const move = (e: MouseEvent) => {
       fx = e.clientX;
       fy = e.clientY;
-      if (cursor) {
-        cursor.style.left = `${fx}px`;
-        cursor.style.top  = `${fy}px`;
+      if (!isVisible) {
+        isVisible = true;
+        cursor.style.opacity = "1";
+        follower.style.opacity = "0.5";
       }
+      cursor.style.left = `${fx}px`;
+      cursor.style.top = `${fy}px`;
     };
 
     let animationFrameId: number;
     const animate = () => {
-      if (follower) {
-        lx += (fx - lx) * 0.15;
-        ly += (fy - ly) * 0.15;
-        follower.style.left = `${lx}px`;
-        follower.style.top  = `${ly}px`;
-      }
+      lx += (fx - lx) * 0.18;
+      ly += (fy - ly) * 0.18;
+      follower.style.left = `${lx}px`;
+      follower.style.top = `${ly}px`;
       animationFrameId = requestAnimationFrame(animate);
     };
-    animate();
+    animationFrameId = requestAnimationFrame(animate);
 
-    const hover = (e: MouseEvent) => {
-      const t = e.target as HTMLElement;
-      if (t.closest("a, button, input, textarea, [data-cursor], .project-card")) {
+    const handleMouseOver = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("a, button, input, textarea, [data-cursor], .project-card")) {
         document.body.classList.add("cursor-hover");
       } else {
         document.body.classList.remove("cursor-hover");
       }
-
-      if (t.closest(".resume-modal-container")) {
-        document.body.classList.add("cursor-modal");
-      } else {
-        document.body.classList.remove("cursor-modal");
-      }
     };
 
-    // Global tactile click sound listener for interactive items
-    const handleClick = (e: MouseEvent) => {
-      const t = e.target as HTMLElement;
-      if (t.closest("button, a, input, textarea, [data-cursor]")) {
-        soundFX.playClick();
-      }
+    const handleMouseLeave = () => {
+      isVisible = false;
+      cursor.style.opacity = "0";
+      follower.style.opacity = "0";
     };
 
-    // Global tactile subtle tick sound on entering links or buttons
-    const handleMouseOver = (e: MouseEvent) => {
-      const t = e.target as HTMLElement;
-      if (t.closest("button, a, .project-card, [data-cursor]")) {
-        soundFX.playTick();
-      }
-    };
-
-    // Tactile scroll sound ratchet (Desktop & Mobile)
-    let lastScrollY = typeof window !== "undefined" ? window.scrollY : 0;
-    const SCROLL_THRESHOLD = 65; // pixels delta to trigger subtle ratchet tick
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const delta = Math.abs(currentScrollY - lastScrollY);
-
-      if (delta >= SCROLL_THRESHOLD) {
-        soundFX.playScrollTick();
-        lastScrollY = currentScrollY;
-      }
-    };
-
-    // Mobile touch events: unlock audio context on initial touch & trigger tap sound
-    const handleTouchStart = (e: TouchEvent) => {
-      soundFX.init();
-      const t = e.target as HTMLElement;
-      if (t.closest("button, a, [data-cursor]")) {
-        soundFX.playClick();
-      }
-    };
-
-    window.addEventListener("mousemove", move);
-    window.addEventListener("mouseover", hover);
-    window.addEventListener("click", handleClick);
-    window.addEventListener("mouseover", handleMouseOver);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("mousemove", move, { passive: true });
+    window.addEventListener("mouseover", handleMouseOver, { passive: true });
+    document.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
       window.removeEventListener("mousemove", move);
-      window.removeEventListener("mouseover", hover);
-      window.removeEventListener("click", handleClick);
       window.removeEventListener("mouseover", handleMouseOver);
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("touchstart", handleTouchStart);
+      document.removeEventListener("mouseleave", handleMouseLeave);
       cancelAnimationFrame(animationFrameId);
+      document.body.classList.remove("cursor-hover");
     };
-  }, []);
+  }, [loaded]);
 
   return (
     <>
-      {/* Custom cursor elements */}
-      <div ref={cursorRef}   className="custom-cursor"   aria-hidden />
-      <div ref={followerRef} className="cursor-follower" aria-hidden />
+      {/* Sleek initial load transition */}
+      {!loaded && <Loader onComplete={handleLoaded} />}
 
-      {/* Feature 5: Off-Duty Interests & Passions Drawer */}
-      <OffDutyDrawer isOpen={isOffDutyOpen} onClose={closeOffDuty} />
+      {/* Desktop subtle cursor elements (hidden on touch/mobile via CSS) */}
+      <div ref={cursorRef} className="custom-cursor-dot" aria-hidden="true" />
+      <div ref={followerRef} className="cursor-follower-ring" aria-hidden="true" />
 
-      {/* Loading sequence */}
-      <AnimatePresence mode="wait">
-        {!loaded && <Loader onComplete={handleLoaded} />}
-      </AnimatePresence>
-
-      <main className={`transition-opacity duration-700 ${loaded ? "opacity-100" : "opacity-0"}`}>
+      {/* Main Portfolio Layout */}
+      <div className="relative min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] transition-colors duration-300">
         <Navbar
-          isMuted={isMuted}
-          onToggleSound={toggleSound}
+          theme={theme}
+          onToggleTheme={toggleTheme}
           onOpenOffDuty={openOffDuty}
         />
-        <Hero />
-        <WhoAmI />
-        <Skills />
-        <Work />
-        <Experience />
-        <Experiments />
-        <Contact />
+
+        <main className="flex-1 w-full overflow-x-hidden">
+          <Hero />
+          <WhoAmI />
+          <Work />
+          <Skills />
+          <Experience />
+          <Experiments />
+          <Contact />
+        </main>
+
         <Footer />
-      </main>
+
+        {/* Life Outside Terminal / Interests Drawer */}
+        <OffDutyDrawer isOpen={isOffDutyOpen} onClose={closeOffDuty} />
+      </div>
     </>
   );
 }
