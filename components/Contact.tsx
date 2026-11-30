@@ -2,54 +2,136 @@
 
 import { useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Github, Linkedin, Mail, Phone, FileText, Check, Copy, Send, ExternalLink, ArrowRight } from "lucide-react";
+import { Github, Linkedin, Mail, Phone, FileText, Check, Copy, Send, ExternalLink, ArrowRight, AlertCircle, Info } from "lucide-react";
 import ResumeModal from "./ResumeModal";
 
 export default function Contact() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-8%" });
+
+  // Clipboard States
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const [copyFeedback, setCopyFeedback] = useState<{ message: string; isError?: boolean } | null>(null);
+
+  // Resume Modal State
   const [resumeOpen, setResumeOpen] = useState(false);
 
+  // Form States
   const [senderName, setSenderName] = useState("");
   const [senderEmail, setSenderEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [sentMessage, setSentMessage] = useState(false);
+  const [formErrors, setFormErrors] = useState<{ name?: string; email?: string; message?: string }>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formNotice, setFormNotice] = useState<{ message: string; isSuccess: boolean } | null>(null);
 
   const emailAddress = "lotiyafaiz@gmail.com";
   const phoneNumber = "+91 9663404058";
   const linkedInUrl = "https://www.linkedin.com/in/mohammed-faiz-827033291";
 
+  // Robust Clipboard Copy Function
+  const copyToClipboard = async (text: string, onSuccess: () => void, label: string) => {
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        onSuccess();
+        setCopyFeedback({ message: `${label} copied to clipboard!` });
+        setTimeout(() => setCopyFeedback(null), 2500);
+      } else {
+        // Fallback for non-secure contexts or older browsers
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        textarea.style.top = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const successful = document.execCommand("copy");
+        document.body.removeChild(textarea);
+
+        if (successful) {
+          onSuccess();
+          setCopyFeedback({ message: `${label} copied to clipboard!` });
+          setTimeout(() => setCopyFeedback(null), 2500);
+        } else {
+          setCopyFeedback({ message: "Could not auto-copy. Please copy manually.", isError: true });
+          setTimeout(() => setCopyFeedback(null), 3500);
+        }
+      }
+    } catch {
+      setCopyFeedback({ message: "Clipboard permission denied.", isError: true });
+      setTimeout(() => setCopyFeedback(null), 3500);
+    }
+  };
+
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(emailAddress);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+    copyToClipboard(emailAddress, () => {
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    }, "Email");
   };
 
   const handleCopyPhone = () => {
-    navigator.clipboard.writeText(phoneNumber);
-    setCopiedPhone(true);
-    setTimeout(() => setCopiedPhone(false), 2000);
+    copyToClipboard(phoneNumber, () => {
+      setCopiedPhone(true);
+      setTimeout(() => setCopiedPhone(false), 2000);
+    }, "Phone");
+  };
+
+  // Form Validation & Submission
+  const validateForm = () => {
+    const errors: { name?: string; email?: string; message?: string } = {};
+
+    if (!senderName.trim() || senderName.trim().length < 2) {
+      errors.name = "Please enter your name (at least 2 characters).";
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!senderEmail.trim() || !emailRegex.test(senderEmail.trim())) {
+      errors.email = "Please enter a valid email address.";
+    }
+
+    if (!message.trim() || message.trim().length < 10) {
+      errors.message = "Please include a brief message (at least 10 characters).";
+    }
+
+    setFormErrors(errors);
+    return Object.keys(errors).length === 0;
   };
 
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!message.trim()) return;
 
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${senderName || "Visitor"}`);
+    if (!validateForm()) return;
+
+    setIsSubmitting(true);
+    setFormNotice(null);
+
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${senderName.trim()}`);
     const body = encodeURIComponent(
-      `Name: ${senderName || "Not provided"}\nEmail: ${senderEmail || "Not provided"}\n\nMessage:\n${message}`
+      `Name: ${senderName.trim()}\nEmail: ${senderEmail.trim()}\n\nMessage:\n${message.trim()}`
     );
-    window.open(`mailto:${emailAddress}?subject=${subject}&body=${body}`, "_blank");
 
-    setSentMessage(true);
-    setTimeout(() => {
-      setSentMessage(false);
-      setSenderName("");
-      setSenderEmail("");
-      setMessage("");
-    }, 3000);
+    const mailtoUrl = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
+
+    try {
+      window.location.href = mailtoUrl;
+
+      setTimeout(() => {
+        setIsSubmitting(false);
+        setFormNotice({
+          message: "Opening your default email client with your pre-filled inquiry. You can review and click Send.",
+          isSuccess: true,
+        });
+      }, 500);
+    } catch {
+      setIsSubmitting(false);
+      setFormNotice({
+        message: "Could not open email application automatically. Please send directly to lotiyafaiz@gmail.com.",
+        isSuccess: false,
+      });
+    }
   };
 
   const contactLinks = [
@@ -58,7 +140,7 @@ export default function Contact() {
       value: emailAddress,
       href: `mailto:${emailAddress}`,
       icon: Mail,
-      action: "copy",
+      action: "copy" as const,
       copied: copiedEmail,
       onAction: handleCopyEmail,
     },
@@ -67,7 +149,7 @@ export default function Contact() {
       value: phoneNumber,
       href: `tel:${phoneNumber.replace(/\s+/g, "")}`,
       icon: Phone,
-      action: "copy",
+      action: "copy" as const,
       copied: copiedPhone,
       onAction: handleCopyPhone,
     },
@@ -76,14 +158,14 @@ export default function Contact() {
       value: "linkedin.com/in/mohammed-faiz-827033291",
       href: linkedInUrl,
       icon: Linkedin,
-      action: "external",
+      action: "external" as const,
     },
     {
       title: "GitHub Repository",
       value: "github.com/faizyyy07",
       href: "https://github.com/faizyyy07",
       icon: Github,
-      action: "external",
+      action: "external" as const,
     },
   ];
 
@@ -120,6 +202,20 @@ export default function Contact() {
             Let&apos;s Build Together
           </motion.h2>
         </div>
+
+        {/* Clipboard feedback alert */}
+        {copyFeedback && (
+          <div
+            className={`mb-6 p-3 rounded-xl border text-xs font-mono flex items-center gap-2 ${
+              copyFeedback.isError
+                ? "border-rose-500/40 bg-rose-500/10 text-rose-500"
+                : "border-emerald-500/40 bg-emerald-500/10 text-emerald-500"
+            }`}
+          >
+            {copyFeedback.isError ? <AlertCircle size={14} /> : <Check size={14} />}
+            <span>{copyFeedback.message}</span>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Direct Contact Info & Links */}
@@ -159,7 +255,8 @@ export default function Contact() {
                       <button
                         onClick={item.onAction}
                         className="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--bg-secondary)] transition-all shrink-0 flex items-center gap-1.5"
-                        title="Copy to clipboard"
+                        title={`Copy ${item.title} to clipboard`}
+                        aria-label={`Copy ${item.title}`}
                       >
                         {item.copied ? (
                           <>
@@ -179,7 +276,8 @@ export default function Contact() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="p-2 text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors shrink-0"
-                        title="Open link"
+                        title={`Open ${item.title}`}
+                        aria-label={`Open ${item.title}`}
                       >
                         <ExternalLink size={14} />
                       </a>
@@ -199,7 +297,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="font-inter text-xs text-[var(--text-muted)] font-medium">Curriculum Vitae</p>
-                    <p className="font-mono text-xs font-semibold text-[var(--text)]">Official Resume (PDF &amp; Print)</p>
+                    <p className="font-mono text-xs font-semibold text-[var(--text)]">Official Resume (Print / PDF Download)</p>
                   </div>
                 </div>
                 <ArrowRight size={16} className="text-[var(--text-muted)]" />
@@ -207,41 +305,78 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Right Column: Direct Quick Message Form */}
+          {/* Right Column: Pre-formatted Email Form */}
           <div className="lg:col-span-7 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-6 sm:p-8 shadow-sm">
             <h3 className="font-inter text-lg font-semibold text-[var(--text)] mb-1">
-              Send a Direct Message
+              Compose Direct Email
             </h3>
-            <p className="font-inter text-xs text-[var(--text-muted)] mb-6">
-              Fills in a pre-formatted email to reach my inbox directly.
+            <p className="font-inter text-xs text-[var(--text-muted)] mb-5">
+              Fill in your message details to open a pre-formatted email directly in your email client.
             </p>
 
-            <form onSubmit={handleSendMessage} className="space-y-4">
+            {/* Transparent mailto disclosure */}
+            <div className="mb-5 p-3 rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] flex items-start gap-2.5 text-xs text-[var(--text-secondary)] font-inter">
+              <Info size={15} className="text-[var(--accent)] shrink-0 mt-0.5" />
+              <span>
+                <strong>How this works:</strong> Submitting prepares a pre-filled draft and opens your default email client (e.g., Gmail, Apple Mail, Outlook). Messages are not sent silently through a third-party server.
+              </span>
+            </div>
+
+            {formNotice && (
+              <div
+                className={`mb-5 p-3.5 rounded-xl border text-xs font-inter flex items-start gap-2.5 ${
+                  formNotice.isSuccess
+                    ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                    : "border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400"
+                }`}
+              >
+                {formNotice.isSuccess ? <Check size={16} className="shrink-0 mt-0.5" /> : <AlertCircle size={16} className="shrink-0 mt-0.5" />}
+                <span>{formNotice.message}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleSendMessage} noValidate className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-mono font-medium text-[var(--text-secondary)] mb-1.5">
-                    Your Name
+                    Your Name *
                   </label>
                   <input
                     type="text"
                     value={senderName}
-                    onChange={(e) => setSenderName(e.target.value)}
+                    onChange={(e) => {
+                      setSenderName(e.target.value);
+                      if (formErrors.name) setFormErrors((prev) => ({ ...prev, name: undefined }));
+                    }}
                     placeholder="e.g. Alex Sharma"
-                    className="w-full text-sm font-inter p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-all"
+                    className={`w-full text-sm font-inter p-3 rounded-xl border ${
+                      formErrors.name ? "border-rose-500" : "border-[var(--border)]"
+                    } bg-[var(--bg)] text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-all`}
                   />
+                  {formErrors.name && (
+                    <p className="text-[11px] font-inter text-rose-500 mt-1">{formErrors.name}</p>
+                  )}
                 </div>
 
                 <div>
                   <label className="block text-xs font-mono font-medium text-[var(--text-secondary)] mb-1.5">
-                    Your Email
+                    Your Email *
                   </label>
                   <input
                     type="email"
                     value={senderEmail}
-                    onChange={(e) => setSenderEmail(e.target.value)}
+                    onChange={(e) => {
+                      setSenderEmail(e.target.value);
+                      if (formErrors.email) setFormErrors((prev) => ({ ...prev, email: undefined }));
+                    }}
                     placeholder="alex@company.com"
-                    className="w-full text-sm font-inter p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-all"
+                    className={`w-full text-sm font-inter p-3 rounded-xl border ${
+                      formErrors.email ? "border-rose-500" : "border-[var(--border)]"
+                    } bg-[var(--bg)] text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-all`}
                   />
+                  {formErrors.email && (
+                    <p className="text-[11px] font-inter text-rose-500 mt-1">{formErrors.email}</p>
+                  )}
                 </div>
               </div>
 
@@ -251,21 +386,35 @@ export default function Contact() {
                 </label>
                 <textarea
                   rows={4}
-                  required
                   value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell me about your team, role, or project..."
-                  className="w-full text-sm font-inter p-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-all resize-none"
+                  onChange={(e) => {
+                    setMessage(e.target.value);
+                    if (formErrors.message) setFormErrors((prev) => ({ ...prev, message: undefined }));
+                  }}
+                  placeholder="Tell me about your team, role, or project inquiry..."
+                  className={`w-full text-sm font-inter p-3 rounded-xl border ${
+                    formErrors.message ? "border-rose-500" : "border-[var(--border)]"
+                  } bg-[var(--bg)] text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-all resize-none`}
                 />
+                {formErrors.message && (
+                  <p className="text-[11px] font-inter text-rose-500 mt-1">{formErrors.message}</p>
+                )}
               </div>
 
-              <button
-                type="submit"
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[var(--accent)] text-white font-inter text-sm font-semibold hover:opacity-90 active:scale-95 transition-all shadow-md flex items-center justify-center gap-2"
-              >
-                <Send size={15} />
-                <span>{sentMessage ? "Opening Email Client..." : "Send Message"}</span>
-              </button>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[var(--accent)] text-white font-inter text-sm font-semibold hover:opacity-90 active:scale-95 transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+                >
+                  <Send size={15} />
+                  <span>{isSubmitting ? "Preparing Draft..." : "Compose in Email Client"}</span>
+                </button>
+
+                <span className="text-[11px] font-mono text-[var(--text-muted)] text-center sm:text-right">
+                  Destination: lotiyafaiz@gmail.com
+                </span>
+              </div>
             </form>
           </div>
         </div>

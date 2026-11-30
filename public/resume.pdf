@@ -3,43 +3,105 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+<< /Type /Pages /Kids [7 0 R] /Count 1 >>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 4 0 obj
-<< /Length 320 >>
-stream
-BT
-/F1 22 Tf
-50 740 Td
-(MOHAMMED FAIZ - RESUME) Tj
-/F1 11 Tf
-0 -24 Td
-(Software Engineer | Full Stack Developer | AI Engineer) Tj
-0 -16 Td
-(Bengaluru, Karnataka, India | +91 9663404058 | lotiyafaiz@gmail.com) Tj
-0 -16 Td
-(Portfolio: faizlotiya.tech | GitHub: github.com/faizyyy07 | LinkedIn: linkedin.com/in/mohammed-faiz) Tj
-0 -24 Td
-(B.E. Computer Science & Engineering - AMC Engineering College, VTU 2027) Tj
-ET
-endstream
-endobj
-5 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+6 0 obj
+<< /Length 8289 >>
+stream
+0.478 0.098 0.231 rg BT /F1 22 Tf 40.00 805.00 Td (MOHAMMED FAIZ) Tj ET
+0.120 0.120 0.120 rg BT /F1 9.5 Tf 40.00 788.00 Td (Computer Science Engineering Student | Full Stack Developer | AI Builder) Tj ET
+0.380 0.380 0.400 rg BT /F2 8.5 Tf 40.00 772.00 Td (Bengaluru, Karnataka, India  |  +91 9663404058  |  lotiyafaiz@gmail.com) Tj ET
+0.380 0.380 0.400 rg BT /F2 8.5 Tf 40.00 759.00 Td (Portfolio: faizlotiya.tech  |  GitHub: github.com/faizyyy07  |  LinkedIn: linkedin.com/in/mohammed-faiz-827033291) Tj ET
+0.478 0.098 0.231 RG 1.5 w 40.00 748.00 m 555.00 748.00 l S
+0.478 0.098 0.231 rg BT /F1 10 Tf 40.00 734.00 Td (01. PROFESSIONAL SUMMARY) Tj ET
+0.478 0.098 0.231 RG 0.5 w 40.00 728.00 m 555.00 728.00 l S
+0.120 0.120 0.120 rg BT /F2 8.5 Tf 40.00 715.00 Td (Computer Science Engineering student with hands-on experience in full-stack web applications, RESTful backend systems, and applied) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.5 Tf 40.00 703.00 Td (computer vision. Skilled in designing scalable web architectures, secure JWT authentication workflows, and cloud deployments on Vercel.) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.5 Tf 40.00 691.00 Td (Experienced with Agentic AI, LangChain, RAG systems, and modern software engineering best practices. Strong algorithmic foundations in) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.5 Tf 40.00 679.00 Td (Data Structures & Algorithms, Database Management Systems \(DBMS\), Operating Systems, and Computer Networks.) Tj ET
+0.478 0.098 0.231 rg BT /F1 10 Tf 40.00 658.00 Td (02. EDUCATION) Tj ET
+0.478 0.098 0.231 RG 0.5 w 40.00 652.00 m 555.00 652.00 l S
+0.120 0.120 0.120 rg BT /F1 9.5 Tf 40.00 638.00 Td (Bachelor of Engineering \(B.E.\) in Computer Science & Engineering) Tj ET
+0.478 0.098 0.231 rg BT /F1 8.5 Tf 455.00 638.00 Td (2023 - 2027 \(Expected\)) Tj ET
+0.380 0.380 0.400 rg BT /F2 8.5 Tf 40.00 626.00 Td (AMC Engineering College | Visvesvaraya Technological University \(VTU\), Bengaluru) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 40.00 614.00 Td (Relevant Coursework: DSA, Design & Analysis of Algorithms, DBMS, Operating Systems, Computer Networks, Compilers,) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 40.00 603.00 Td (Artificial Intelligence, Object-Oriented Programming \(OOP\), Cloud Computing architectures.) Tj ET
+0.478 0.098 0.231 rg BT /F1 10 Tf 40.00 584.00 Td (03. TECHNICAL SKILLS) Tj ET
+0.478 0.098 0.231 RG 0.5 w 40.00 578.00 m 555.00 578.00 l S
+0.850 0.850 0.850 RG 0.970 0.970 0.970 rg 0.75 w 40.00 528.00 250.00 42.00 re B
+0.478 0.098 0.231 rg BT /F1 8 Tf 48.00 558.00 Td (PROGRAMMING LANGUAGES) Tj ET
+0.120 0.120 0.120 rg BT /F2 8 Tf 48.00 542.00 Td (Java, Python, C, C++, JavaScript \(ES6+\), TypeScript, SQL) Tj ET
+0.850 0.850 0.850 RG 0.970 0.970 0.970 rg 0.75 w 305.00 528.00 250.00 42.00 re B
+0.478 0.098 0.231 rg BT /F1 8 Tf 313.00 558.00 Td (FRONTEND & MOBILE) Tj ET
+0.120 0.120 0.120 rg BT /F2 8 Tf 313.00 542.00 Td (React.js, Next.js \(App Router\), React Native, Tailwind CSS, HTML5, CSS3) Tj ET
+0.850 0.850 0.850 RG 0.970 0.970 0.970 rg 0.75 w 40.00 476.00 250.00 42.00 re B
+0.478 0.098 0.231 rg BT /F1 8 Tf 48.00 506.00 Td (BACKEND & DATABASES) Tj ET
+0.120 0.120 0.120 rg BT /F2 8 Tf 48.00 490.00 Td (Node.js, Express.js, RESTful APIs, GraphQL, MongoDB Atlas, MySQL, JWT) Tj ET
+0.850 0.850 0.850 RG 0.970 0.970 0.970 rg 0.75 w 305.00 476.00 250.00 42.00 re B
+0.478 0.098 0.231 rg BT /F1 8 Tf 313.00 506.00 Td (ARTIFICIAL INTELLIGENCE) Tj ET
+0.120 0.120 0.120 rg BT /F2 8 Tf 313.00 490.00 Td (Computer Vision \(OpenCV, MediaPipe\), Agentic AI, RAG, LangChain, MCP) Tj ET
+0.850 0.850 0.850 RG 0.970 0.970 0.970 rg 0.75 w 40.00 424.00 250.00 42.00 re B
+0.478 0.098 0.231 rg BT /F1 8 Tf 48.00 454.00 Td (DEVOPS & CLOUD) Tj ET
+0.120 0.120 0.120 rg BT /F2 8 Tf 48.00 438.00 Td (AWS, Docker, Kubernetes, Jenkins CI/CD, Git, GitHub, Postman, Vercel) Tj ET
+0.850 0.850 0.850 RG 0.970 0.970 0.970 rg 0.75 w 305.00 424.00 250.00 42.00 re B
+0.478 0.098 0.231 rg BT /F1 8 Tf 313.00 454.00 Td (ENGINEERING FOUNDATIONS) Tj ET
+0.120 0.120 0.120 rg BT /F2 8 Tf 313.00 438.00 Td (DSA, System Design \(HLD/LLD\), Database Normalization, Microservices) Tj ET
+0.478 0.098 0.231 rg BT /F1 10 Tf 40.00 400.00 Td (04. FEATURED PROJECTS) Tj ET
+0.478 0.098 0.231 RG 0.5 w 40.00 394.00 m 555.00 394.00 l S
+0.120 0.120 0.120 rg BT /F1 9.5 Tf 40.00 378.00 Td (SignBridge - Real-Time Sign Language Gesture Recognition) Tj ET
+0.478 0.098 0.231 rg BT /F1 8 Tf 360.00 378.00 Td (Python | OpenCV | MediaPipe | TensorFlow) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 48.00 364.00 Td (- Engineered a real-time computer vision system to bridge communication barriers for deaf and hard-of-hearing individuals.) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 48.00 352.00 Td (- Tracks 21 continuous 3D hand keypoints via MediaPipe and OpenCV, classifying gestures with sub-20ms inference latency.) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 48.00 340.00 Td (- Integrated real-time natural language text translation synchronized with client-side speech synthesis audio feedback.) Tj ET
+0.120 0.120 0.120 rg BT /F1 9.5 Tf 40.00 318.00 Td (CSE Faculty Evaluation & Feedback Management System) Tj ET
+0.478 0.098 0.231 rg BT /F1 8 Tf 355.00 318.00 Td (Node.js | Express.js | MongoDB Atlas | JWT) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 48.00 304.00 Td (- Architected a confidential academic feedback and evaluation platform for departmental faculty performance tracking.) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 48.00 292.00 Td (- Implemented secure JWT session tokens with strict role-based access control, eliminating paper-based feedback vulnerabilities.) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 48.00 280.00 Td (- Built MongoDB aggregation pipelines computing department-wide percentiles, metrics, and automated accreditation reports.) Tj ET
+0.120 0.120 0.120 rg BT /F1 9.5 Tf 40.00 258.00 Td (Vizilti - Commercial Salon & Studio Web Platform) Tj ET
+0.478 0.098 0.231 rg BT /F1 8 Tf 345.00 258.00 Td (Next.js | React | Tailwind CSS | WhatsApp API) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 48.00 244.00 Td (- Designed and deployed a responsive commercial web solution for a styling studio client in Bengaluru on Vercel.) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 48.00 232.00 Td (- Integrated automated WhatsApp appointment dispatch flows, transforming static contact forms into high-conversion bookings.) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 48.00 220.00 Td (- Optimized responsive UI galleries and Google Maps geolocation routing, achieving sub-second mobile page load performance.) Tj ET
+0.120 0.120 0.120 rg BT /F1 9.5 Tf 40.00 198.00 Td (Stryde - Smart Assistive Movement Cane \(Ideathon Prototype\)) Tj ET
+0.478 0.098 0.231 rg BT /F1 8 Tf 400.00 198.00 Td (Embedded C++ | Sensors | Haptics) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 48.00 184.00 Td (- Conceptualized an intelligent assistive mobility wearable and cane for visually impaired individuals in an engineering ideathon.) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 48.00 172.00 Td (- Architected ultrasonic distance echo polling \(HC-SR04\) and IMU tilt detection with non-auditory haptic alert vibration profiles.) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 48.00 160.00 Td (- Successfully presented and defended system architecture, sensor telemetry, and hardware testing before faculty evaluators.) Tj ET
+0.478 0.098 0.231 rg BT /F1 10 Tf 40.00 138.00 Td (05. WORK EXPERIENCE) Tj ET
+0.478 0.098 0.231 RG 0.5 w 40.00 132.00 m 555.00 132.00 l S
+0.120 0.120 0.120 rg BT /F1 9 Tf 40.00 118.00 Td (Freelance Software Developer) Tj ET
+0.478 0.098 0.231 rg BT /F1 8 Tf 440.00 118.00 Td (2024 - Present | Bengaluru) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 48.00 106.00 Td (- Built custom web solutions for local business clients, conducting requirements analysis, UI prototyping, and production releases.) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 48.00 94.00 Td (- Engineered responsive Next.js frontends with automated WhatsApp booking dispatch and responsive catalog routing.) Tj ET
+0.120 0.120 0.120 rg BT /F2 8.2 Tf 48.00 82.00 Td (- Optimized core web vitals and multi-device performance, consistently delivering sub-second page loads.) Tj ET
+0.380 0.380 0.400 rg BT /F1 8 Tf 40.00 52.00 Td (Languages: English \(Fluent\), Hindi \(Fluent\), Gujarati \(Native\), Kannada \(Conversational\)) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
 xref
-0 6
+0 8
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
 0000000115 00000 n 
-0000000244 00000 n 
-0000000615 00000 n 
+0000000190 00000 n 
+0000000260 00000 n 
+0000000338 00000 n 
+0000008679 00000 n 
 trailer
-<< /Size 6 /Root 1 0 R >>
+<< /Size 8 /Root 1 0 R >>
 startxref
-684
+8831
 %%EOF

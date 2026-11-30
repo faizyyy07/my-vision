@@ -1,81 +1,120 @@
+# Mohammed Faiz — Portfolio
 
-# my-vision
+A high-performance personal portfolio built with **Next.js 14**, **TypeScript**, and **Tailwind CSS**. Designed with an editorial, Swiss-inspired aesthetic, fluid typography, dark and light theme switching, and accessible interactive project demonstrations.
 
-# Mohammed Faiz — Brutalist Editorial Portfolio
+---
 
-A visually striking personal portfolio built with a **Brutalist Editorial / Modern Swiss Magazine** aesthetic.
+## Live Website
+
+- **Production URL**: [faizlotiya.tech](https://faizlotiya.tech)
+- **Repository**: [github.com/faizyyy07/my-vision](https://github.com/faizyyy07/my-vision)
+
+---
+
+## Core Features & Architecture
+
+- **Front Page & Hero**: Bold display typography (`MOHD FAIZ`), live availability badge, and fluid viewport clamps (`clamp(...)`).
+- **Dark & Light Mode**: Built-in CSS custom properties with one-click theme switcher, syncing with system preferences and persisting in `localStorage`.
+- **Interactive Project Case Studies**:
+  - **SignBridge**: Real-time sign language gesture recognition pipeline modeled using Python, OpenCV, and MediaPipe, paired with an interactive client-side vector demonstration and speech synthesis.
+  - **CSE Faculty Evaluation Platform**: Authenticated academic feedback system with MongoDB aggregation metrics and role-based access.
+  - **Vizilti Salon & Studio**: Commercial web solution with pre-formatted WhatsApp booking dispatch and service catalogs.
+  - **Stryde Assistive Device**: Engineering ideathon prototype combining ultrasonic proximity sensing and haptic alerts.
+- **Official Resume Modal**: Interactive modal with dedicated **A4-print styling** (`window.print()`) that isolates the resume, plus direct PDF download and HTML version access.
+- **Accessibility & UX**:
+  - Full keyboard navigation with `Escape` key listeners on all modals and drawers.
+  - ARIA attributes (`role="dialog"`, `aria-modal="true"`, `aria-expanded`).
+  - `@media (prefers-reduced-motion: reduce)` support.
+  - Non-intrusive cursor: normal system cursor on touch and desktop, accompanied by a subtle desktop-only magnetic follower.
+- **Transparent Contact Form**: Direct pre-formatted email composition opening the visitor's mail client with robust validation and error handling.
+
+---
 
 ## Tech Stack
 
-- **Next.js 14** (App Router)
-- **TypeScript**
-- **Tailwind CSS**
-- **Framer Motion** — scroll-triggered animations and transitions
-- **GSAP** — available for advanced scroll effects
-- **Lucide React** — icons
+| Technology | Purpose |
+|------------|---------|
+| **Next.js 14** | React Framework & App Router |
+| **TypeScript** | Type-safe development |
+| **Tailwind CSS** | Utility-first styling & dark mode tokens |
+| **Framer Motion** | Accessible animations & transitions |
+| **Lucide React** | Consistent iconography |
 
-## Design System
-
-| Token | Value |
-|-------|-------|
-| Deep Maroon | `#4A1025` |
-| Warm Ivory | `#EAE3D9` |
-| Dark Charcoal | `#211C1E` |
-
-**Typography**
-- `Anton` — oversized display headings
-- `Bebas Neue` — section headings, project titles
-- `Inter` — body text
-- `Space Mono` — labels, metadata, coordinates
+---
 
 ## Getting Started
 
+### Prerequisites
+
+- Node.js 18.17+ or later
+- npm or pnpm
+
+### Installation
+
 ```bash
+# Clone the repository
+git clone https://github.com/faizyyy07/my-vision.git
+cd faiz-portfolio
+
+# Install dependencies
 npm install
+
+# Start development server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Customisation Checklist
-
-Before deploying, update these placeholders:
-
-- [ ] `components/Contact.tsx` — replace `your@email.com` with real email
-- [ ] `components/Contact.tsx` — update LinkedIn URL
-- [ ] `components/Footer.tsx` — update social links
-- [ ] `public/resume.pdf` — add your actual resume PDF
-- [ ] `components/WhoAmI.tsx` — replace portrait placeholder with real photo
-- [ ] `components/Work.tsx` — add real project screenshots and live URLs
+---
 
 ## Project Structure
 
 ```
 faiz-portfolio/
 ├── app/
-│   ├── globals.css        ← Tailwind + custom design system
-│   ├── layout.tsx         ← Google Fonts, SEO metadata
-│   └── page.tsx           ← Root page (cursor + all sections)
+│   ├── globals.css         # Custom tokens, A4 print styles, reduced-motion rules
+│   ├── layout.tsx          # Google fonts, metadata, OpenGraph tags
+│   └── page.tsx            # Root view: state, theme provider & cursor
 ├── components/
-│   ├── Loader.tsx         ← Animated loading screen
-│   ├── Navbar.tsx         ← Fixed nav with mobile drawer
-│   ├── Hero.tsx           ← Oversized editorial hero
-│   ├── WhoAmI.tsx         ← Asymmetric about section
-│   ├── Skills.tsx         ← 5-column toolkit grid
-│   ├── Work.tsx           ← Editorial project showcases
-│   ├── Experience.tsx     ← Timeline on maroon background
-│   ├── Experiments.tsx    ← Current explorations notebook
-│   ├── Contact.tsx        ← Giant contact section
-│   └── Footer.tsx         ← Minimal footer
-└── public/
-    └── resume.pdf         ← Add your resume here
+│   ├── Contact.tsx         # Direct email composition & clipboard utilities
+│   ├── Experience.tsx      # Chronological journey & engineering milestones
+│   ├── Experiments.tsx     # AI research notes (Agentic AI, MCP, RAG)
+│   ├── Footer.tsx          # Social links & copyright
+│   ├── Hero.tsx            # MOHD FAIZ display hero & status tags
+│   ├── Loader.tsx          # Minimalist monogram initial loader
+│   ├── Navbar.tsx          # Responsive navigation & dark mode switcher
+│   ├── ResumeModal.tsx     # Printable A4 resume & PDF download
+│   ├── Skills.tsx          # Categorized engineering toolkit
+│   ├── WhoAmI.tsx          # About narrative & core focus cards
+│   └── Work.tsx            # Featured case studies & interactive simulators
+├── lib/
+│   └── soundFX.ts          # Safe Web Audio API utility (muted by default)
+├── public/
+│   ├── resume.html         # Standalone HTML resume
+│   └── resume.pdf          # Official PDF resume
+├── package.json
+├── tailwind.config.ts
+└── tsconfig.json
 ```
 
-## Deployment
+---
 
-Deploy to [Vercel](https://vercel.com) for best performance with Next.js.
+## Verification & Build
 
 ```bash
+# Type check & lint
+npm run lint
+
+# Production build
 npm run build
 ```
->>>>>>> ebc4610 (feat: complete Swiss Brutalist portfolio with Off-Duty dossier & tactile audio)
+
+---
+
+## Contact
+
+- **Mohammed Faiz**
+- **Email**: [lotiyafaiz@gmail.com](mailto:lotiyafaiz@gmail.com)
+- **Phone / WhatsApp**: [+91 9663404058](tel:+919663404058)
+- **LinkedIn**: [linkedin.com/in/mohammed-faiz-827033291](https://www.linkedin.com/in/mohammed-faiz-827033291)
+- **GitHub**: [github.com/faizyyy07](https://github.com/faizyyy07)

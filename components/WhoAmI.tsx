@@ -74,7 +74,7 @@ export default function WhoAmI() {
               My journey in software engineering is driven by genuine curiosity and the thrill of turning ideas into functional, production-ready software. Whether it&apos;s crafting pixel-perfect interfaces that feel snappy on every device, building resilient backend microservices, or training computer vision models to decode sign language in real time — I care deeply about craft, speed, and real human utility.
             </p>
             <p>
-              Beyond the terminal, I believe software engineering is fundamentally about empathy and collaboration. From client freelance projects to ideathon prototypes and organizing high-tempo cultural festivals, I bring calm problem-solving and dedication to every team I join.
+              Beyond the terminal, I believe software engineering is fundamentally about empathy and collaboration. From client freelance projects to hackathon prototypes and collaborative engineering sprints, I bring calm problem-solving and dedication to every team I join.
             </p>
           </div>
 

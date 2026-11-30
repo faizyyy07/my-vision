@@ -47,7 +47,7 @@ export default function Hero() {
           </p>
         </div>
 
-        {/* Center Main Stage: MOHD FAIZ */}
+        {/* Center Main Stage: MOHAMMED.FAIZ */}
         <motion.div style={{ y, opacity }} className="my-auto py-8 sm:py-12 z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -59,14 +59,14 @@ export default function Hero() {
             </p>
           </motion.div>
 
-          {/* FRONT PAGE: MOHD FAIZ */}
+          {/* FRONT PAGE: MOHD.FAIZ */}
           <motion.h1
             className="hero-name text-[var(--text)] tracking-tight leading-none mb-4 select-none"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
-            MOHD FAIZ
+            MOHAMMED.FAIZ
           </motion.h1>
 
           <motion.div

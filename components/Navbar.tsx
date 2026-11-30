@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sun, Moon, Compass, ArrowUpRight } from "lucide-react";
+import { Menu, X, Sun, Moon, ArrowUpRight } from "lucide-react";
 
 const links = [
   { name: "About", id: "about" },
@@ -15,10 +15,9 @@ const links = [
 interface NavbarProps {
   theme: "dark" | "light";
   onToggleTheme: () => void;
-  onOpenOffDuty: () => void;
 }
 
-export default function Navbar({ theme, onToggleTheme, onOpenOffDuty }: NavbarProps) {
+export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -27,6 +26,16 @@ export default function Navbar({ theme, onToggleTheme, onOpenOffDuty }: NavbarPr
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Close mobile navigation on Escape key
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
 
   const handleNav = (id: string) => {
     setOpen(false);
@@ -76,16 +85,6 @@ export default function Navbar({ theme, onToggleTheme, onOpenOffDuty }: NavbarPr
 
           <div className="h-4 w-px bg-[var(--border)]" />
 
-          {/* Life Outside Terminal / Interests Modal Trigger */}
-          <button
-            onClick={onOpenOffDuty}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium border border-[var(--border)] bg-[var(--bg-card)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all shadow-sm"
-            title="Beyond the code: Sports, volunteering & life"
-          >
-            <Compass size={13} className="text-[var(--accent)]" />
-            <span>Beyond Code</span>
-          </button>
-
           {/* Dark / Light Mode Toggle */}
           <button
             onClick={onToggleTheme}
@@ -120,7 +119,9 @@ export default function Navbar({ theme, onToggleTheme, onOpenOffDuty }: NavbarPr
           <button
             className="p-2 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text)] active:scale-95 transition-transform"
             onClick={() => setOpen((o) => !o)}
-            aria-label="Toggle navigation menu"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -131,7 +132,11 @@ export default function Navbar({ theme, onToggleTheme, onOpenOffDuty }: NavbarPr
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[var(--bg)] px-6 pt-24 pb-10 select-none md:hidden"
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation Menu"
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-[var(--bg)] px-6 pt-24 pb-10 select-none md:hidden overflow-y-auto"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -155,22 +160,6 @@ export default function Navbar({ theme, onToggleTheme, onOpenOffDuty }: NavbarPr
                   <ArrowUpRight size={18} className="text-[var(--text-muted)] opacity-60" />
                 </motion.button>
               ))}
-
-              <div className="h-px w-full bg-[var(--border)] my-2" />
-
-              <motion.button
-                onClick={() => {
-                  setOpen(false);
-                  onOpenOffDuty();
-                }}
-                className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text)] font-inter text-sm font-semibold shadow-sm hover:border-[var(--accent)]"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3 }}
-              >
-                <Compass size={16} className="text-[var(--accent)]" />
-                <span>Explore Beyond Code (Sports &amp; Life)</span>
-              </motion.button>
             </div>
 
             <div className="pt-6 border-t border-[var(--border)] text-center font-mono text-xs text-[var(--text-muted)]">

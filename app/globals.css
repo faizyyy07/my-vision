@@ -220,3 +220,70 @@ html.dark .glass-panel {
 .underline-hover:hover::after {
   width: 100%;
 }
+
+/* ─── Focus Visibility & Accessibility ────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ─── Reduced Motion ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Dedicated A4 Resume Print Media Rules ─────────── */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 15mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+  }
+
+  /* Hide everything outside the printable resume container */
+  nav, main, footer, .custom-cursor-dot, .cursor-follower-ring, .no-print {
+    display: none !important;
+  }
+
+  /* Make sure modal overlay doesn't add dark background */
+  .resume-modal-overlay {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  #printable-resume {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #printable-resume a {
+    color: #111111 !important;
+    text-decoration: none !important;
+  }
+
+  #printable-resume .print-hide {
+    display: none !important;
+  }
+}

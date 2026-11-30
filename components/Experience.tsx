@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Briefcase, GraduationCap, Lightbulb, Users, CheckCircle2 } from "lucide-react";
+import { Briefcase, GraduationCap, Lightbulb, CheckCircle2 } from "lucide-react";
 
 const timeline = [
   {
@@ -49,19 +49,6 @@ const timeline = [
       "Successfully delivered and defended architectural choices before evaluation panels",
     ],
   },
-  {
-    icon: Users,
-    period: "Live Event Volunteering",
-    badge: "Leadership & Logistics",
-    title: "Ground Operations & Festival Volunteer",
-    organization: "Swiggy Food & Music Festival &bull; High-Tempo Productions",
-    description:
-      "Coordinated live operations, attendee routing, and artist logistics during large-scale public festivals with high footfalls.",
-    highlights: [
-      "Supported crowd flow management, access badge control, and emergency team communications",
-      "Demonstrated calm operational problem-solving and rapid team coordination under pressure",
-    ],
-  },
 ];
 
 export default function Experience() {
@@ -85,7 +72,7 @@ export default function Experience() {
           04 // Background &amp; Journey
         </motion.p>
         <span className="font-mono text-xs text-[var(--text-muted)]">
-          Experience &amp; Leadership
+          Experience &amp; Milestones
         </span>
       </div>
 

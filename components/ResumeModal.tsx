@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Printer, ExternalLink, MapPin, Phone, Mail, Globe, Github, Linkedin, Download } from "lucide-react";
+import { X, Printer, ExternalLink, MapPin, Phone, Mail, Globe, Github, Linkedin, Download, FileText } from "lucide-react";
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -9,6 +10,32 @@ interface ResumeModalProps {
 }
 
 export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
+  // Listen for Escape key to close modal
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
+  // Lock background scroll when modal is active
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const handlePrint = () => {
@@ -17,37 +44,71 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[99990] flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm overflow-y-auto">
+      <div
+        className="resume-modal-overlay fixed inset-0 z-[99990] flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm overflow-y-auto"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="resume-modal-title"
+      >
         <motion.div
+          id="printable-resume"
           className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text)] p-5 sm:p-8 md:p-10 shadow-2xl"
           initial={{ opacity: 0, scale: 0.96, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 15 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
         >
-          {/* Header Controls */}
-          <div className="flex items-center justify-between pb-4 sm:pb-6 border-b border-[var(--border)] mb-6 sm:mb-8">
+          {/* Header Controls (Hidden during print) */}
+          <div className="no-print flex flex-wrap items-center justify-between gap-3 pb-4 sm:pb-6 border-b border-[var(--border)] mb-6 sm:mb-8">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent)]" />
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+              <p
+                id="resume-modal-title"
+                className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]"
+              >
                 Mohammed Faiz &bull; Curriculum Vitae
               </p>
             </div>
 
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              {/* PDF Download Option */}
+              <a
+                href="/resume.pdf"
+                download="Mohammed_Faiz_Resume.pdf"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] font-mono text-xs text-[var(--text)] hover:bg-[var(--bg-secondary)] hover:border-[var(--accent)] transition-all font-medium"
+                title="Download PDF version directly"
+              >
+                <Download size={13} />
+                <span>PDF Download</span>
+              </a>
+
+              {/* Standalone HTML Option */}
+              <a
+                href="/resume.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] font-mono text-xs text-[var(--text)] hover:bg-[var(--bg-secondary)] hover:border-[var(--accent)] transition-all font-medium"
+                title="Open standalone HTML resume in new tab"
+              >
+                <FileText size={13} />
+                <span>HTML</span>
+              </a>
+
+              {/* Print / Save A4 Button */}
               <button
                 onClick={handlePrint}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] font-mono text-xs text-[var(--text)] hover:bg-[var(--bg-secondary)] hover:border-[var(--accent)] transition-all font-medium"
-                title="Print or Save as PDF"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--accent)] text-white font-mono text-xs hover:opacity-90 transition-all font-medium"
+                title="Print only this resume formatted for A4"
               >
                 <Printer size={13} />
-                <span className="hidden sm:inline">Print / Save PDF</span>
+                <span>Print (A4)</span>
               </button>
 
+              {/* Close Button */}
               <button
                 onClick={onClose}
-                className="p-1.5 rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-secondary)] transition-colors"
-                aria-label="Close modal"
+                className="p-1.5 rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-secondary)] transition-colors ml-1"
+                aria-label="Close resume modal"
               >
                 <X size={18} />
               </button>
@@ -183,21 +244,21 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] space-y-1.5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                     <h3 className="font-semibold text-[var(--text)]">
-                      Salon &amp; Studio Commercial Booking Solution
+                      Vizilti &mdash; Salon &amp; Studio Commercial Booking Solution
                     </h3>
                     <span className="font-mono text-xs text-[var(--accent)] font-semibold">Next.js, Tailwind, WhatsApp API</span>
                   </div>
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    Production-deployed client application featuring automated WhatsApp appointment dispatch, responsive catalog galleries, and embedded location maps.
+                    Production client application featuring automated WhatsApp appointment dispatch, responsive catalog galleries, and embedded location maps.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Experience & Leadership */}
+            {/* Experience */}
             <div className="space-y-3">
               <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
-                05. Experience &amp; Leadership
+                05. Work Experience
               </h2>
 
               <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] space-y-1">
@@ -208,19 +269,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   <span className="font-mono text-xs text-[var(--accent)] font-semibold">2024 &ndash; Present</span>
                 </div>
                 <p className="text-xs text-[var(--text-secondary)]">
-                  Delivered custom web applications for commercial clients in Bengaluru, increasing booking conversions through fast Next.js UI and automated communication channels.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] space-y-1">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <h3 className="font-semibold text-[var(--text)]">
-                    Swiggy Food &amp; Music Festival &mdash; Operations Volunteer
-                  </h3>
-                  <span className="font-mono text-xs text-[var(--accent)] font-semibold">2024</span>
-                </div>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  Coordinated crowd navigation, backstage credential access, and rapid emergency logistics during high-tempo live performances in Bengaluru.
+                  Delivered custom web applications for commercial clients in Bengaluru, engineering responsive Next.js interfaces, integrating automated WhatsApp booking dispatch, and optimizing conversion rates with sub-second page loads.
                 </p>
               </div>
             </div>

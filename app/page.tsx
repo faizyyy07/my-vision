@@ -11,11 +11,9 @@ import Experiments from "@/components/Experiments";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Loader from "@/components/Loader";
-import OffDutyDrawer from "@/components/OffDutyDrawer";
 
 export default function Home() {
   const [loaded, setLoaded] = useState(false);
-  const [isOffDutyOpen, setIsOffDutyOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -48,14 +46,6 @@ export default function Home() {
 
   const handleLoaded = useCallback(() => {
     setLoaded(true);
-  }, []);
-
-  const openOffDuty = useCallback(() => {
-    setIsOffDutyOpen(true);
-  }, []);
-
-  const closeOffDuty = useCallback(() => {
-    setIsOffDutyOpen(false);
   }, []);
 
   /* ── Desktop-only Smooth Magnetic Cursor Follower ── */
@@ -137,7 +127,6 @@ export default function Home() {
         <Navbar
           theme={theme}
           onToggleTheme={toggleTheme}
-          onOpenOffDuty={openOffDuty}
         />
 
         <main className="flex-1 w-full overflow-x-hidden">
@@ -151,9 +140,6 @@ export default function Home() {
         </main>
 
         <Footer />
-
-        {/* Life Outside Terminal / Interests Drawer */}
-        <OffDutyDrawer isOpen={isOffDutyOpen} onClose={closeOffDuty} />
       </div>
     </>
   );

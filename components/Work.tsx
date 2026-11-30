@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Github, ExternalLink, Camera, Volume2, CheckCircle2, MessageSquare, Layers, ShieldCheck, ArrowRight } from "lucide-react";
+import { Camera, Volume2, CheckCircle2, MessageSquare, Layers, ShieldCheck, ArrowRight, ExternalLink, AlertCircle } from "lucide-react";
 
 export default function Work() {
   const ref = useRef<HTMLElement>(null);
@@ -11,14 +11,14 @@ export default function Work() {
   // Interactive state for Project 01 (SignBridge)
   const [signGesture, setSignGesture] = useState<"hello" | "thankyou" | "help" | "please">("hello");
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [speechError, setSpeechError] = useState<string | null>(null);
 
   // Interactive state for Project 02 (CSE Faculty Feedback)
   const [activeTab01, setActiveTab01] = useState<"api" | "dashboard">("api");
 
-  // Interactive state for Project 03 (Local Business Salon Booking)
+  // Interactive state for Project 03 (Vizilti Commercial Salon Booking)
   const [selectedBranch, setSelectedBranch] = useState("Indiranagar Studio");
   const [selectedService, setSelectedService] = useState("Signature Styling");
-  const [copiedWhatsApp, setCopiedWhatsApp] = useState(false);
 
   // Interactive state for Project 04 (Stryde)
   const [activeSensor, setActiveSensor] = useState<"ultrasonic" | "imu" | "haptic">("ultrasonic");
@@ -55,20 +55,39 @@ export default function Work() {
   };
 
   const handleSpeak = (text: string) => {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      setSpeechError("Speech synthesis is not supported in this browser.");
+      setTimeout(() => setSpeechError(null), 3500);
+      return;
+    }
+
+    try {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.rate = 1.0;
       setIsSpeaking(true);
+      setSpeechError(null);
+
       utterance.onend = () => setIsSpeaking(false);
-      utterance.onerror = () => setIsSpeaking(false);
+      utterance.onerror = () => {
+        setIsSpeaking(false);
+        setSpeechError("Audio synthesis was blocked or encountered an issue.");
+        setTimeout(() => setSpeechError(null), 3500);
+      };
+
       window.speechSynthesis.speak(utterance);
+    } catch {
+      setIsSpeaking(false);
+      setSpeechError("Could not initialize speech synthesis.");
+      setTimeout(() => setSpeechError(null), 3500);
     }
   };
 
-  const handleSimulateWhatsApp = () => {
-    setCopiedWhatsApp(true);
-    setTimeout(() => setCopiedWhatsApp(false), 2500);
+  const handleOpenWhatsApp = () => {
+    const verifiedPhone = "919663404058";
+    const msg = `Hello! I would like to book an appointment for ${selectedService} at your ${selectedBranch}. (Vizilti Portfolio Demo)`;
+    const url = `https://wa.me/${verifiedPhone}?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -130,7 +149,7 @@ export default function Work() {
               </h3>
 
               <p className="font-inter text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-                SignBridge is an assistive vision system engineered to bridge communication gaps for deaf and hard-of-hearing individuals. Using a standard camera, it tracks 21 3D hand landmarks in real time and translates continuous sign language gestures into readable text and synthesized speech.
+                SignBridge is an assistive vision system engineered to bridge communication gaps for deaf and hard-of-hearing individuals. Built using Python and OpenCV, it tracks 21 3D hand landmarks in real time and classifies sequential sign language gestures into readable text and synthesized speech.
               </p>
 
               <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] space-y-2">
@@ -138,7 +157,7 @@ export default function Work() {
                   Technical Architecture
                 </p>
                 <p className="font-inter text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                  Leverages MediaPipe Hands and OpenCV for sub-20ms keypoint extraction, running a lightweight neural network for gesture classification. Results are streamed directly to the frontend with synchronized text-to-speech feedback.
+                  Leverages MediaPipe Hands and OpenCV for sub-20ms keypoint extraction, running neural gesture classification. Results are streamed directly to the frontend with synchronized text-to-speech feedback.
                 </p>
               </div>
 
@@ -150,27 +169,28 @@ export default function Work() {
                 ))}
               </div>
 
-              <div className="pt-3 flex items-center gap-4">
-                <a
-                  href="https://github.com/faizyyy07"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors underline-hover pb-0.5"
-                >
-                  <Github size={15} />
-                  <span>GitHub Repository</span>
-                </a>
+              {/* Verified Repository Status (Do not invent unverified repo URLs) */}
+              <div className="pt-3 flex flex-wrap items-center gap-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] text-xs font-mono text-[var(--text-secondary)]">
+                  <span className="w-2 h-2 rounded-full bg-amber-500" />
+                  <span>Academic Codebase (Available on Request)</span>
+                </div>
               </div>
             </div>
 
-            {/* Interactive Live Gesture Preview */}
+            {/* Interactive Simulated Gesture Preview */}
             <div className="lg:col-span-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)] p-4 sm:p-6 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
                 <div className="flex items-center gap-2">
                   <Camera size={16} className="text-[var(--accent)]" />
-                  <span className="font-inter text-xs font-semibold text-[var(--text)]">
-                    Interactive Translation Demo
-                  </span>
+                  <div>
+                    <span className="font-inter text-xs font-semibold text-[var(--text)] block">
+                      Gesture Telemetry Simulator
+                    </span>
+                    <span className="text-[10px] font-mono text-[var(--text-muted)]">
+                      Pre-computed Landmark Verification
+                    </span>
+                  </div>
                 </div>
 
                 {/* Gesture Selector Buttons */}
@@ -237,14 +257,27 @@ export default function Work() {
                   &ldquo;{gestureData[signGesture].translation}&rdquo;
                 </p>
 
+                {speechError && (
+                  <div className="flex items-center gap-1.5 text-xs text-rose-500 font-inter">
+                    <AlertCircle size={13} />
+                    <span>{speechError}</span>
+                  </div>
+                )}
+
                 <button
                   onClick={() => handleSpeak(gestureData[signGesture].translation)}
                   disabled={isSpeaking}
                   className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-lg bg-[var(--accent)] text-white text-xs font-inter font-semibold hover:opacity-90 active:scale-95 transition-all disabled:opacity-50"
+                  aria-label="Test Speech Synthesis Audio"
                 >
                   <Volume2 size={14} />
                   <span>{isSpeaking ? "Speaking Output..." : "Test Speech Synthesis"}</span>
                 </button>
+
+                {/* Clear Simulation Disclosure */}
+                <p className="text-[11px] font-inter text-[var(--text-muted)] leading-relaxed pt-1 border-t border-[var(--border)]">
+                  <strong>Notice:</strong> This simulation illustrates the keypoint geometry and latency response modeled in Python &amp; MediaPipe. It runs client-side without requiring camera permissions.
+                </p>
               </div>
             </div>
           </div>
@@ -305,16 +338,12 @@ export default function Work() {
                 ))}
               </div>
 
-              <div className="pt-3 flex items-center gap-4">
-                <a
-                  href="https://github.com/faizyyy07"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors underline-hover pb-0.5"
-                >
-                  <Github size={15} />
-                  <span>GitHub Repository</span>
-                </a>
+              {/* Verified Repository Status */}
+              <div className="pt-3 flex flex-wrap items-center gap-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] text-xs font-mono text-[var(--text-secondary)]">
+                  <span className="w-2 h-2 rounded-full bg-blue-500" />
+                  <span>Institutional Repository (Internal Departmental Access)</span>
+                </div>
               </div>
             </div>
 
@@ -390,7 +419,7 @@ export default function Work() {
         </motion.div>
 
 
-        {/* ── PROJECT 03: LOCAL BUSINESS & SALON WEB SOLUTION ── */}
+        {/* ── PROJECT 03: VIZILTI COMMERCIAL SALON BOOKING SOLUTION ── */}
         <motion.div
           className="project-card rounded-3xl border border-[var(--border)] bg-[var(--bg-card)] p-6 sm:p-8 md:p-10 shadow-sm hover:shadow-lg transition-all"
           initial={{ opacity: 0, y: 30 }}
@@ -404,16 +433,16 @@ export default function Work() {
                   03 &bull; Production Freelance
                 </span>
                 <span className="text-xs font-mono text-[var(--text-muted)]">
-                  Commercial Web App
+                  Commercial Web Application
                 </span>
               </div>
 
               <h3 className="font-anton text-2xl sm:text-4xl text-[var(--text)] tracking-tight leading-snug">
-                Client Salon &amp; Studio Booking Platform
+                Vizilti: Commercial Salon &amp; Studio Solution
               </h3>
 
               <p className="font-inter text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-                A custom production website designed and deployed for a high-end salon client in Bengaluru. Engineered to maximize appointment conversions through instant WhatsApp booking generation, service lookbooks, and embedded Google Maps directions.
+                A custom production website designed and deployed for Vizilti, a modern styling studio in Bengaluru. Engineered to maximize appointment conversions through direct WhatsApp booking integration, service catalogs, and embedded Google Maps direction routing.
               </p>
 
               <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] space-y-2">
@@ -421,7 +450,7 @@ export default function Work() {
                   Business Impact
                 </p>
                 <p className="font-inter text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                  Eliminated booking drop-offs by converting traditional static contact forms into pre-formatted, one-tap WhatsApp messages with exact branch, stylist service, and time preference.
+                  Eliminated booking drop-offs by converting static forms into pre-formatted, one-tap WhatsApp inquiries with exact branch, stylist service, and time preference.
                 </p>
               </div>
 
@@ -433,29 +462,25 @@ export default function Work() {
                 ))}
               </div>
 
-              <div className="pt-3 flex items-center gap-4">
-                <a
-                  href="https://github.com/faizyyy07"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors underline-hover pb-0.5"
-                >
-                  <Github size={15} />
-                  <span>GitHub Repository</span>
-                </a>
+              {/* Verified Repository Status */}
+              <div className="pt-3 flex flex-wrap items-center gap-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] text-xs font-mono text-[var(--text-secondary)]">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  <span>Commercial Client Project (Proprietary)</span>
+                </div>
               </div>
             </div>
 
-            {/* Interactive WhatsApp Booking Flow Demo */}
+            {/* Interactive WhatsApp Booking Flow Demo (Connected to verified number +91 9663404058) */}
             <div className="lg:col-span-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)] p-4 sm:p-6 space-y-4">
               <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
                 <div className="flex items-center gap-2">
                   <MessageSquare size={16} className="text-emerald-500" />
                   <span className="font-inter text-xs font-semibold text-[var(--text)]">
-                    Live Booking Engine Simulator
+                    Vizilti WhatsApp Booking Flow
                   </span>
                 </div>
-                <span className="text-[11px] font-mono text-[var(--text-muted)]">Client Solution</span>
+                <span className="text-[11px] font-mono text-[var(--text-muted)]">Verified +91 9663404058</span>
               </div>
 
               <div className="space-y-3">
@@ -489,17 +514,23 @@ export default function Work() {
                 <div className="p-3 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] space-y-1">
                   <span className="text-[10px] font-mono text-[var(--text-muted)] uppercase">Generated WhatsApp Message:</span>
                   <p className="font-inter text-xs text-[var(--text-secondary)] italic">
-                    &ldquo;Hi! I would like to book an appointment for {selectedService} at your {selectedBranch}. Please confirm available slots.&rdquo;
+                    &ldquo;Hello! I would like to book an appointment for {selectedService} at your {selectedBranch}. (Vizilti Portfolio Demo)&rdquo;
                   </p>
                 </div>
 
+                {/* Real WhatsApp dispatch using verified number */}
                 <button
-                  onClick={handleSimulateWhatsApp}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-inter font-semibold transition-all active:scale-95"
+                  onClick={handleOpenWhatsApp}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-inter font-semibold transition-all active:scale-95 shadow-sm"
+                  title="Opens WhatsApp with pre-filled message"
                 >
                   <MessageSquare size={14} />
-                  <span>{copiedWhatsApp ? "Message Copied & Ready!" : "Test WhatsApp Dispatch"}</span>
+                  <span>Open WhatsApp Booking (+91 9663404058)</span>
                 </button>
+
+                <p className="text-[10px] font-mono text-[var(--text-muted)] text-center">
+                  Opens a direct WhatsApp chat pre-filled with the selected branch and service.
+                </p>
               </div>
             </div>
           </div>
@@ -549,16 +580,12 @@ export default function Work() {
                 ))}
               </div>
 
-              <div className="pt-3 flex items-center gap-4">
-                <a
-                  href="https://github.com/faizyyy07"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors underline-hover pb-0.5"
-                >
-                  <Github size={15} />
-                  <span>GitHub Profile</span>
-                </a>
+              {/* Verified Status */}
+              <div className="pt-3 flex flex-wrap items-center gap-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] text-xs font-mono text-[var(--text-secondary)]">
+                  <span className="w-2 h-2 rounded-full bg-purple-500" />
+                  <span>Ideathon Prototype &bull; Hardware Firmware &amp; Schematics</span>
+                </div>
               </div>
             </div>
 
@@ -617,6 +644,26 @@ export default function Work() {
             </div>
           </div>
         </motion.div>
+
+        {/* ── VERIFIED OPEN SOURCE REPOSITORY: MY-VISION PORTFOLIO ── */}
+        <div className="p-6 sm:p-8 rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span className="font-mono text-xs font-semibold text-[var(--accent)] uppercase">Verified Open Source Repository</span>
+            <h4 className="font-inter text-base font-semibold text-[var(--text)] mt-1">faizyyy07 / my-vision</h4>
+            <p className="font-inter text-xs text-[var(--text-secondary)] mt-0.5">
+              The complete Next.js, TypeScript &amp; Tailwind CSS source code for this portfolio website.
+            </p>
+          </div>
+          <a
+            href="https://github.com/faizyyy07/my-vision"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--text)] text-[var(--bg)] font-inter text-xs font-semibold hover:opacity-90 transition-all shrink-0 shadow-sm"
+          >
+            <span>View Verified Repository</span>
+            <ExternalLink size={14} />
+          </a>
+        </div>
 
       </div>
     </section>
